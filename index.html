@@ -161,7 +161,7 @@ document.getElementById('buildBtn').addEventListener('click',async()=>{
       setStatus('Bu sayfayı GitHub Pages bağlantından açıp tekrar dene.'); return;
     }
     html=await response.text();
-    html=html.replace('const EXTRA_PHOTOS = [];','const EXTRA_PHOTOS = '+JSON.stringify(all)+';');
+    html=html.replace(/const EXTRA_PHOTOS = \[[\s\S]*?\];/, 'const EXTRA_PHOTOS = '+JSON.stringify(all)+';');
     const blob=new Blob([html],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='index.html'; document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     setStatus('Yeni index.html indirildi. Şimdi GitHub deposundaki eski index.html dosyasının yerine yükle.');
